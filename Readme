@@ -1,0 +1,82 @@
+# 📌 IPC Automotive Project – README
+
+## 1. Mục tiêu dự án
+
+### a) Mục tiêu kỹ thuật
+- Phát triển cụm đồng hồ hiển thị kỹ thuật số (IPC) hoàn chỉnh với khả năng hiển thị thông tin xe theo thời gian thực.  
+- Mô phỏng một **Vehicle Control Unit (VCU)** để quản lý trạng thái xe, xử lý dữ liệu từ ECU và điều khiển HMI.  
+- Triển khai giao thức dựa trên UART mô phỏng **CAN bus** giữa **BeagleBone Black (VCU)** và **STM32 (ECU nodes)**.  
+
+### b) Mục tiêu chất lượng
+- Hệ thống khởi động < 2 giây, đồ họa mượt (≥30 FPS), độ trễ <100 ms cho dữ liệu quan trọng.  
+- Đảm bảo tính chính xác và độ tin cậy của dữ liệu hiển thị (tốc độ, SoC, cảnh báo an toàn).  
+- Tuân thủ nguyên tắc an toàn chức năng theo **ISO 26262**, sử dụng tiêu chuẩn tell-tales theo **ISO 2575**.  
+- Giao diện người dùng (UI) trực quan, thẩm mỹ, hỗ trợ nhiều chế độ: **Eco, Normal, Sport**.  
+
+---
+
+## 2. Phạm vi dự án
+
+### Trong phạm vi
+- **Phần cứng**: BeagleBone Black (VCU), STM32 (ECU), cảm biến mô phỏng (encoder, potentiometer, nút nhấn), màn hình HDMI.  
+- **Phần mềm**:  
+  - VCU/HMI chạy trên BeagleBone Black (C++/Qt/QML).  
+  - ECU firmware trên STM32.  
+- **HMI**: màn hình hiển thị đầy đủ cho trạng thái **Drive (Eco/Normal/Sport)** và **Charging**.  
+- **Chức năng VCU**: máy trạng thái, quản lý DTC (Diagnostic Trouble Code), các chế độ lái.  
+- **Kiểm thử**: Unit test, integration test và system-level test.  
+
+### Ngoài phạm vi
+- Chứng nhận ISO 26262 chính thức.  
+- Các hệ thống hỗ trợ lái nâng cao (ADAS).  
+- Kết nối mạng (Wi-Fi, Bluetooth, Cloud).  
+- Các hệ thống vật lý thực tế (phanh, động cơ, pack pin thật).  
+
+---
+
+## 3. Thiết kế cấp cao (High Level Design – HLD)
+
+### 3.1 Tổng quan
+- Xây dựng cụm đồng hồ kỹ thuật số (IPC) với **VCU** và **ECU mô phỏng**.  
+- Hệ thống hiển thị thông tin xe theo thời gian thực trên màn hình HDMI, quản lý các trạng thái lái/sạc, đảm bảo độ nhạy, độ an toàn và giao diện HMI trực quan.  
+
+### 3.2 Kiến trúc hệ thống
+- **VCU (BeagleBone Black)**  
+  - Chạy hệ điều hành Debian Linux.  
+  - Quản lý trạng thái xe, báo lỗi, xử lý dữ liệu từ ECU.  
+  - Điều khiển giao diện hiển thị (Qt/QML).  
+- **ECU (STM32 Bluepill)**  
+  - Đọc dữ liệu cảm biến, xử lý logic để đưa ra trạng thái xe.  
+  - Gửi dữ liệu đến VCU qua UART (mô phỏng CAN bus).  
+
+---
+
+## 4. Luồng dữ liệu
+
+- **ECU**:  
+  - Đọc giá trị từ cảm biến, xử lý và tính toán trạng thái hoạt động của xe.  
+  - Truyền dữ liệu trạng thái đến VCU.  
+
+- **VCU**:  
+  - Liên tục nhận dữ liệu từ ECU.  
+  - Phân tích dữ liệu và cập nhật hiển thị trên màn hình Cluster.  
+
+---
+
+## 5. Danh sách thiết bị
+
+- 1 x STM32 Bluepill (ECU)  
+- 1 x BeagleBone Black (VCU)  
+- 1 x Màn hình HDMI  
+- 1 x Động cơ/Rotary encoder  
+- 1 x Nguồn  
+- 1 x Switch  
+- 2 x Nút nhấn  
+- 5–6 x Đèn LED hiển thị trạng thái  
+- Điện trở, tụ điện phụ trợ  
+
+---
+
+## 6. Ghi chú
+- Hệ thống tập trung vào **mô phỏng ECU/VCU và giao diện hiển thị**, không triển khai điều khiển phần cứng thực tế như động cơ hay phanh.  
+- Tài liệu này phục vụ cho phát triển phần mềm nhúng, thiết kế HMI, và thử nghiệm chức năng trong môi trường giả lập.  
