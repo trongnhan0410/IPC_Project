@@ -39,8 +39,9 @@
 ### 3.1 Tổng quan
 - Xây dựng cụm đồng hồ kỹ thuật số (IPC) với **VCU** và **ECU mô phỏng**.  
 - Hệ thống hiển thị thông tin xe theo thời gian thực trên màn hình HDMI, quản lý các trạng thái lái/sạc, đảm bảo độ nhạy, độ an toàn và giao diện HMI trực quan.  
+### 3.2 Sơ đồ khối
 
-### 3.2 Kiến trúc hệ thống
+### 3.3 Kiến trúc hệ thống
 - **VCU (BeagleBone Black)**  
   - Chạy hệ điều hành Debian Linux.  
   - Quản lý trạng thái xe, báo lỗi, xử lý dữ liệu từ ECU.  
@@ -80,3 +81,4 @@
 ## 6. Ghi chú
 - Hệ thống tập trung vào **mô phỏng ECU/VCU và giao diện hiển thị**, không triển khai điều khiển phần cứng thực tế như động cơ hay phanh.  
 - Tài liệu này phục vụ cho phát triển phần mềm nhúng, thiết kế HMI, và thử nghiệm chức năng trong môi trường giả lập.  
+
