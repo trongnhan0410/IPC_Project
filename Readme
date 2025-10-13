@@ -61,8 +61,14 @@
 - **VCU**:  
   - Liên tục nhận dữ liệu từ ECU.  
   - Phân tích dữ liệu và cập nhật hiển thị trên màn hình Cluster.  
-
----
+### 4.1 Cấu trúc gói tin Cấu trúc gói tin 			
+STT	|  Tên trường	 |  Kích thước (bytes)	|  Mô tả
+0	     Start Byte            	1            	Nhận diện bằng giá trị 0xAB
+1	     Message ID	            1	            ID của module
+2	     Data Length	          1	            Số lượng data sẽ truyền
+3	     Payload		                          Data của module
+4	     Check sum	            1	            Cơ chế kiểm tra data như Parity của UART
+5	     Stop Byte	            1	            Nhận diện bằng giá trị 0xAB
 
 ## 5. Danh sách thiết bị
 
@@ -81,6 +87,7 @@
 ## 6. Ghi chú
 - Hệ thống tập trung vào **mô phỏng ECU/VCU và giao diện hiển thị**, không triển khai điều khiển phần cứng thực tế như động cơ hay phanh.  
 - Tài liệu này phục vụ cho phát triển phần mềm nhúng, thiết kế HMI, và thử nghiệm chức năng trong môi trường giả lập.  
+
 
 
 
